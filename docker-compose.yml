@@ -1,0 +1,37 @@
+
+
+services:
+  app:
+    build:
+      context: .
+      target: runner.
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/omnilogistics?schema=public
+      - NODE_ENV=development
+    depends_on:
+      - db
+    networks:
+      - omni-net
+
+  db:
+    image: postgis/postgis:16-3.4-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: omnilogistics
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - omni-net
+
+networks:
+  omni-net:
+    driver: bridge
+
+volumes:
+  db_data:

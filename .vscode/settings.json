@@ -1,0 +1,42 @@
+{
+  "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    ".agent": true,
+    ".agents": true,
+    ".claude": true,
+    ".cline": true,
+    ".codebuddy": true,
+    ".commandcode": true,
+    ".continue": true,
+    ".crush": true,
+    ".cursor": true,
+    ".factory": true,
+    ".goose": true,
+    ".junie": true,
+    ".kilocode": true,
+    ".kiro": true,
+    ".kode": true,
+    ".mcpjam": true,
+    ".mux": true,
+    ".neovate": true,
+    ".openhands": true,
+    ".pi": true,
+    ".pochi": true,
+    ".qoder": true,
+    ".qwen": true,
+    ".roo": true,
+    ".trae": true,
+    ".windsurf": true,
+    ".zencoder": true
+  },
+  "search.exclude": {
+    ".agent": true,
+    ".agents": true,
+    ".claude": true
+  }
+}
