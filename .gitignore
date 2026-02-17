@@ -14,6 +14,7 @@ lerna-debug.log*
 
 # OS
 .DS_Store
+Thumbs.db
 
 # Tests
 /coverage
@@ -52,7 +53,42 @@ pids
 *.seed
 *.pid.lock
 
-# Diagnostic reports (https://nodejs.org/api/report.html)
+# Diagnostic reports
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
+# Prisma generated
 /generated/prisma
+src/generated
+
+# AI/IDE tool skills and config folders
+.agent
+.agents
+.claude
+.cline
+.codebuddy
+.commandcode
+.continue
+.crush
+.cursor
+.factory
+.goose
+.junie
+.kilocode
+.kiro
+.kode
+.mcpjam
+.mux
+.neovate
+.openhands
+.pi
+.pochi
+.qoder
+.qwen
+.roo
+.trae
+.windsurf
+.zencoder
+skills/
+
+# Error logs
+error.txt
