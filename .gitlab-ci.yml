@@ -1,29 +1,41 @@
-image: node:20-alpine
-
 stages:
   - test
   - build
 
-cache:
-  paths:
-    - node_modules/
+variables:
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: postgres
+  POSTGRES_DB: omnilogistics_test
+  DATABASE_URL: 'postgresql://postgres:postgres@postgres:5432/omnilogistics_test?schema=public'
 
-install_dependencies:
-  stage: .pre
-  script:
-    - npm ci
-
-lint_test:
+test:
   stage: test
+  image: node:22-alpine
+  services:
+    - name: postgres:16-alpine
+      alias: postgres
+    - name: redis:alpine
+      alias: redis
+    - name: mongo:7
+      alias: mongo
+  before_script:
+    - npm ci
+    - npx prisma generate
+    - npx prisma migrate deploy
   script:
-    - npm run lint
-    - npm run test
+    - npx jest --verbose --coverage
+  only:
+    - main
+    - merge_requests
 
-build_app:
+build:
   stage: build
+  image: node:22-alpine
+  before_script:
+    - npm ci
+    - npx prisma generate
   script:
     - npm run build
-  artifacts:
-    paths:
-      - dist/
-    expire_in: 1 hour
+  only:
+    - main
+    - merge_requests

@@ -1,12 +1,10 @@
-
-
 services:
   app:
     build:
       context: .
       target: runner.
     ports:
-      - "3000:3000"
+      - '3000:3000'
     environment:
       - DATABASE_URL=postgresql://postgres:postgres@db:5432/omnilogistics?schema=public
       - NODE_ENV=development
@@ -23,9 +21,18 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: omnilogistics
     ports:
-      - "5432:5432"
+      - '5432:5432'
     volumes:
       - db_data:/var/lib/postgresql/data
+    networks:
+      - omni-net
+
+  redis:
+    image: redis:alpine
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
     networks:
       - omni-net
 
@@ -35,3 +42,4 @@ networks:
 
 volumes:
   db_data:
+  redis_data:

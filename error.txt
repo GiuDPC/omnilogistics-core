@@ -1,0 +1,11 @@
+[31m[Nest] 11024  - [39m16/02/2026, 7:47:46 p. m. [31m  ERROR[39m [38;5;3m[ExceptionHandler] [39mError: API key must be set when using the Gemini API.
+    at new GoogleGenAI [90m(C:\Users\Giuseppe\Desktop\OmniLogistics Core\[39mnode_modules\[4m@google\genai[24m\dist\node\index.cjs:19912:19[90m)[39m
+    at new GeminiComplaintAdapter [90m(C:\Users\Giuseppe\Desktop\OmniLogistics Core\[39mdist\src\logistics\infrastructure\adapters\gemini-complaint.adapter.js:18:19[90m)[39m
+    at Injector.instantiateClass [90m(C:\Users\Giuseppe\Desktop\OmniLogistics Core\[39mnode_modules\[4m@nestjs\core[24m\injector\injector.js:422:19[90m)[39m
+    at callback [90m(C:\Users\Giuseppe\Desktop\OmniLogistics Core\[39mnode_modules\[4m@nestjs\core[24m\injector\injector.js:70:45[90m)[39m
+    at async Injector.resolveConstructorParams [90m(C:\Users\Giuseppe\Desktop\OmniLogistics Core\[39mnode_modules\[4m@nestjs\core[24m\injector\injector.js:170:24[90m)[39m
+    at async Injector.loadInstance [90m(C:\Users\Giuseppe\Desktop\OmniLogistics Core\[39mnode_modules\[4m@nestjs\core[24m\injector\injector.js:75:13[90m)[39m
+    at async Injector.loadProvider [90m(C:\Users\Giuseppe\Desktop\OmniLogistics Core\[39mnode_modules\[4m@nestjs\core[24m\injector\injector.js:103:9[90m)[39m
+    at async [90mC:\Users\Giuseppe\Desktop\OmniLogistics Core\[39mnode_modules\[4m@nestjs\core[24m\injector\instance-loader.js:56:13
+    at async Promise.all (index 3)
+    at async InstanceLoader.createInstancesOfProviders [90m(C:\Users\Giuseppe\Desktop\OmniLogistics Core\[39mnode_modules\[4m@nestjs\core[24m\injector\instance-loader.js:55:9[90m)[39m
