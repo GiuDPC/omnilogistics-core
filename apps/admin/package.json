@@ -1,0 +1,23 @@
+{
+  "name": "@omnilogistics/admin",
+  "version": "0.0.1",
+  "private": true,
+  "description": "OmniLogistics Admin Dashboard",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@omnilogistics/shared": "*",
+    "axios": "^1.13.5"
+  },
+  "devDependencies": {
+    "@omnilogistics/config": "*",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}

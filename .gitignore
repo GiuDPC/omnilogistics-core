@@ -98,3 +98,10 @@ skills/
 
 # Error logs
 error.txt
+
+# Turborepo
+.turbo/
+
+# NestJS (root level - apps/api has its own dist)
+dist/
+generated/

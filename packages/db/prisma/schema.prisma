@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  PASSENGER
+  DRIVER
+  ADMIN
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  fullName  String
+  role      UserRole @default(PASSENGER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  trips     Trip[]
+}
+
+model Trip {
+  id          String   @id @default(uuid())
+  originName  String
+  destName    String
+  originLat   Float
+  originLng   Float
+  destLat     Float
+  destLng     Float
+  price       Decimal  @db.Decimal(10, 2)
+  vehicleType String   // 'car' | 'moto'
+  driverName  String
+  rating      Int      @default(0)
+  complaint   String?
+  status      String   @default("completed") // completed | cancelled
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+}
+
+model LedgerAccount {
+  id        String   @id @default(uuid())
+  balance   Decimal  @default(0) @db.Decimal(20, 4)
+  currency  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
