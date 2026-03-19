@@ -6,20 +6,22 @@ import pg from 'pg';
 @Injectable()
 export class PrismaService
   extends PrismaClient
-  implements OnModuleInit, OnModuleDestroy
-{
+  implements OnModuleInit, OnModuleDestroy {
+  private pool: pg.Pool;
+
   constructor() {
     const pool = new pg.Pool({
       connectionString: process.env['DATABASE_URL'],
     });
     const adapter = new PrismaPg(pool);
     super({ adapter });
+    this.pool = pool;
   }
 
   async onModuleInit() {
-    await this.$connect();
+    // Prisma v7 con adapters se conecta automáticamente
   }
   async onModuleDestroy() {
-    await this.$disconnect();
+    await this.pool.end();
   }
 }

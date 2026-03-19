@@ -4,11 +4,14 @@ import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.enableCors();
   app.enableShutdownHooks();
 
   const config = new DocumentBuilder()
     .setTitle('OmniLogistics Core API')
-    .setDescription('Motor de logística con IA, geo-inteligencia e idempotencia')
+    .setDescription(
+      'Motor de logística con IA, geo-inteligencia e idempotencia',
+    )
     .setVersion('1.0')
     .addBearerAuth()
     .build();

@@ -7,9 +7,13 @@ import { QueueModule } from './shared/infrastructure/queue.module';
 import { TripCompletionWorker } from './logistics/infrastructure/jobs/trip-completion.worker';
 import { TripNotificationService } from './logistics/application/services/trip-notification.service';
 import { TestController } from './logistics/infrastructure/http/test.controller';
-import { AIModule } from './logistics/infrastructure/ai.module';
+import { ComplaintController } from './logistics/infrastructure/http/complaint.controller';
+import { AdminController } from './logistics/infrastructure/http/admin.controller';
+import { TripController } from './logistics/infrastructure/http/trip.controller';
 import { TrackingModule } from './logistics/infrastructure/websockets/tracking.module';
 import { HealthController } from './logistics/infrastructure/http/health.controller';
+import { AuthController } from './logistics/infrastructure/http/auth.controller';
+import { SeedController } from './logistics/infrastructure/http/seed.controller';
 
 @Module({
   imports: [
@@ -18,10 +22,17 @@ import { HealthController } from './logistics/infrastructure/http/health.control
     MongoPersistenceModule,
     SecurityModule,
     QueueModule,
-    AIModule,
     TrackingModule,
   ],
-  controllers: [TestController, HealthController],
+  controllers: [
+    TestController,
+    HealthController,
+    AuthController,
+    ComplaintController,
+    TripController,
+    AdminController,
+    SeedController,
+  ],
   providers: [TripNotificationService, TripCompletionWorker],
 })
 export class AppModule {}

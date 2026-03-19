@@ -60,6 +60,12 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 /generated/prisma
 src/generated
 
+# SDD artifacts (keep config and active changes, ignore archive)
+openspec/changes/archive/
+
+# Agent Teams Lite
+.atl/
+
 # AI/IDE tool skills and config folders
 .agent
 .agents

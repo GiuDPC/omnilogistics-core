@@ -36,6 +36,20 @@ services:
     networks:
       - omni-net
 
+  mongo:
+    image: mongo:7-jammy
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongo
+      MONGO_INITDB_ROOT_PASSWORD: mongo
+      MONGO_INITDB_DATABASE: omnilogistics_geo
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - omni-net
+
 networks:
   omni-net:
     driver: bridge
@@ -43,3 +57,4 @@ networks:
 volumes:
   db_data:
   redis_data:
+  mongo_data:
