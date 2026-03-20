@@ -3,10 +3,6 @@
   "collection": "@nestjs/schematics",
   "sourceRoot": "src",
   "compilerOptions": {
-    "deleteOutDir": true,
-    "assets": ["**/*.prisma"],
-    "watchAssets": true
-  },
-  "monorepo": true,
-  "root": "apps/api"
+    "deleteOutDir": true
+  }
 }

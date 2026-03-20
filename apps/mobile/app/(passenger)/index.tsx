@@ -3,7 +3,7 @@ import {
     View, Text, StyleSheet, TouchableOpacity,
     Dimensions, Platform, ScrollView,
 } from 'react-native';
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { Marker, PROVIDER_GOOGLE } from '../../components/map';
 import { useRouter } from 'expo-router';
 import * as Location from 'expo-location';
 import { Search, MapPin, Navigation, Clock, Car } from 'lucide-react-native';
@@ -35,7 +35,7 @@ const NEARBY_VEHICLES = [
 
 export default function PassengerHomeScreen() {
     const router = useRouter();
-    const mapRef = useRef<MapView>(null);
+    const mapRef = useRef<any>(null);
     const [location, setLocation] = useState<Location.LocationObject | null>(null);
     const [address, setAddress] = useState('Buscando...');
     const [shortAddress, setShortAddress] = useState('Cargando...');
@@ -71,8 +71,11 @@ export default function PassengerHomeScreen() {
         })();
     }, []);
 
-    const userId = user?.id || 'guest';
-    const recentTrips = trips.filter((t) => t.userId === userId).slice(0, 3);
+    const userId = user?.id;
+    const recentTrips = (userId 
+        ? trips.filter((t) => t.userId === userId || t.userId.startsWith('anon_'))
+        : trips
+    ).slice(0, 3);
 
     const currentRegion = location ? {
         latitude: location.coords.latitude,
@@ -127,7 +130,9 @@ export default function PassengerHomeScreen() {
             <TouchableOpacity
                 style={[styles.myLocationBtn, { backgroundColor: colors.surface }]}
                 onPress={() => {
-                    if (location) mapRef.current?.animateToRegion(currentRegion, 500);
+                    if (location && mapRef.current?.animateToRegion) {
+                        mapRef.current.animateToRegion(currentRegion, 500);
+                    }
                 }}
             >
                 <Navigation size={20} color="#38BDF8" />

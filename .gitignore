@@ -105,3 +105,6 @@ error.txt
 # NestJS (root level - apps/api has its own dist)
 dist/
 generated/
+
+# Expo
+.expo/

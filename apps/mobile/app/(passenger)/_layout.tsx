@@ -51,10 +51,6 @@ export default function PassengerTabLayout() {
                 name="trip/analysis-result"
                 options={{ href: null }}
             />
-            <Tabs.Screen
-                name="trip/analyze"
-                options={{ href: null }}
-            />
         </Tabs>
     );
 }

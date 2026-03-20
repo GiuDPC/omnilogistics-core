@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { View, Text, StyleSheet, Animated, Easing, Platform, TouchableOpacity, Dimensions } from 'react-native';
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { Marker, PROVIDER_GOOGLE } from '../../components/map';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Search } from 'lucide-react-native';
 import { Colors } from '../../constants/colors';

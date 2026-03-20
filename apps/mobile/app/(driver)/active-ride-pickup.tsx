@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Platform, TouchableOpacity } from 'react-native';
-import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from '../../components/map';
 import { useRouter } from 'expo-router';
 import { Phone, MessageCircle, MapPin, Navigation } from 'lucide-react-native';
 import { Colors } from '../../constants/colors';
@@ -14,7 +14,7 @@ const PICKUP_POS = { latitude: 10.4806, longitude: -66.9036 }; // Altamira
 
 export default function ActiveRidePickupScreen() {
     const router = useRouter();
-    const mapRef = useRef<MapView>(null);
+    const mapRef = useRef<any>(null);
     const [driverPos, setDriverPos] = useState(DRIVER_POS);
     const [routeCoords, setRouteCoords] = useState<Array<{ latitude: number; longitude: number }>>([]);
 

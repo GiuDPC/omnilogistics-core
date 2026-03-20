@@ -42,20 +42,36 @@ omnilogistics-core/
 
 - Node.js 20+
 - npm 10+
-- Docker (for local database)
+- Docker & Docker Compose
 
-### Installation
+### One-Command Setup
 
 ```bash
-# Clone the repository
+# Clone and setup everything automatically
+git clone https://github.com/yourusername/omnilogistics-core.git
+cd omnilogistics-core
+./scripts/setup-local.sh
+```
+
+### Manual Setup
+
+```bash
+# 1. Clone the repository
 git clone https://github.com/yourusername/omnilogistics-core.git
 cd omnilogistics-core
 
-# Install dependencies
+# 2. Start Docker services (PostgreSQL, MongoDB, Redis)
+docker compose up -d
+
+# 3. Install dependencies
 npm install
 
-# Copy environment variables
-cp .env.example .env
+# 4. Environment variables are created automatically by the setup script
+# Or manually: cp .env.example .env
+
+# 5. Generate Prisma client and run migrations
+cd packages/db && npx prisma generate && npx prisma migrate deploy
+cd ../..
 ```
 
 ### Development
@@ -65,9 +81,9 @@ cp .env.example .env
 npm run dev
 
 # Start specific app
-cd apps/api && npm run start:dev
-cd apps/mobile && npm start
-cd apps/admin && npm run dev
+npm run dev --filter=api        # API only (http://localhost:3000)
+npm run dev --filter=admin     # Admin only (http://localhost:5173)
+cd apps/mobile && npm start    # Expo (requires Metro)
 ```
 
 ### Build
@@ -82,6 +98,24 @@ npm run typecheck
 # Lint all packages
 npm run lint
 ```
+
+### Docker Services
+
+| Service    | Port  | Credentials                    |
+| ---------- | ----- | ------------------------------- |
+| PostgreSQL | 5432  | `postgres:postgres`             |
+| MongoDB    | 27017 | `mongo:mongo`                  |
+| Redis      | 6379  | No auth                        |
+
+**Database**: `omnilogistics`
+
+**Connection URL**:
+```
+postgresql://postgres:postgres@localhost:5432/omnilogistics?schema=public
+```
+
+To stop services: `docker compose down`
+To reset data: `docker compose down -v` (deletes all data)
 
 ## 📱 Apps
 

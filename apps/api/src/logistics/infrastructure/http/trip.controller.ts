@@ -72,7 +72,6 @@ export class TripController {
 
   @Post()
   async createTrip(@Body() dto: CreateTripDto) {
-    // Build data object - userId will be undefined if not provided or if user doesn't exist
     const data: any = {
       originName: dto.originName,
       destName: dto.destName,
@@ -86,7 +85,6 @@ export class TripController {
       status: 'completed',
     };
 
-    // Only add userId if it was provided and user exists in PostgreSQL
     if (dto.userId) {
       const userExists = await this.prisma.user.findUnique({
         where: { id: dto.userId },
@@ -97,9 +95,7 @@ export class TripController {
       }
     }
 
-    return this.prisma.trip.create({
-      data,
-    });
+    return this.prisma.trip.create({ data });
   }
 
   @Patch(':id')

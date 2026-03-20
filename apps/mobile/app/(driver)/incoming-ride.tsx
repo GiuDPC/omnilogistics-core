@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Dimensions, Platform, TouchableOpacity, Animated } from 'react-native';
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { Marker, PROVIDER_GOOGLE } from '../../components/map';
 import { useRouter } from 'expo-router';
 import { User, Check, X, Car } from 'lucide-react-native';
 import { Colors } from '../../constants/colors';
@@ -19,7 +19,7 @@ const DEFAULT_REGION = {
 
 export default function IncomingRideScreen() {
     const router = useRouter();
-    const mapRef = useRef<MapView>(null);
+    const mapRef = useRef<any>(null);
     const progressAnim = useRef(new Animated.Value(1)).current;
 
     // Simulate countdown (15 seconds)

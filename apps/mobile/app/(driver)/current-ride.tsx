@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Platform, TouchableOpacity } from 'react-native';
-import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from '../../components/map';
 import { useRouter } from 'expo-router';
 import { Flag, X, Car } from 'lucide-react-native';
 import { Colors } from '../../constants/colors';
@@ -13,7 +13,7 @@ const DEST_POS = { latitude: 10.4779, longitude: -66.8559 }; // CCCT
 
 export default function CurrentRideScreen() {
     const router = useRouter();
-    const mapRef = useRef<MapView>(null);
+    const mapRef = useRef<any>(null);
     const [driverPos, setDriverPos] = useState(PICKUP_POS);
     const [routeCoords, setRouteCoords] = useState<Array<{ latitude: number; longitude: number }>>([]);
 

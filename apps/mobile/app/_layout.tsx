@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Slot, useRouter, useSegments } from 'expo-router';
+import { Slot, useRouter, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { View, Text, StyleSheet } from 'react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -17,9 +17,28 @@ const queryClient = new QueryClient({
     },
 });
 
+// Auth routes that should be protected from authenticated users
+const AUTH_ROUTES = [
+    '/welcome',
+    '/login-passenger',
+    '/login-driver',
+    '/register-passenger',
+    '/register-driver',
+    '/register-driver/step-1',
+    '/register-driver/step-2',
+    '/register-driver/step-3',
+    '/pending',
+];
+
+function isAuthRoute(pathname: string): boolean {
+    return AUTH_ROUTES.some(route => 
+        pathname === route || pathname.startsWith(route + '/')
+    );
+}
+
 function AuthGate() {
     const { isAuthenticated, isLoading, user, loadStoredAuth } = useAuthStore();
-    const segments = useSegments();
+    const pathname = usePathname();
     const router = useRouter();
 
     useEffect(() => {
@@ -29,7 +48,7 @@ function AuthGate() {
     useEffect(() => {
         if (isLoading) return;
 
-        const inAuthGroup = segments[0] === '(auth)';
+        const inAuthGroup = isAuthRoute(pathname);
 
         if (!isAuthenticated && !inAuthGroup) {
             router.replace('/(auth)/welcome');
@@ -43,7 +62,7 @@ function AuthGate() {
                 router.replace('/(passenger)');
             }
         }
-    }, [isAuthenticated, isLoading, segments]);
+    }, [isAuthenticated, isLoading, pathname]);
 
     if (isLoading) {
         return (

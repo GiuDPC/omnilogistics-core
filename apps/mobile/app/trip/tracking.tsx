@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Platform } from 'react-native';
-import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from '../../components/map';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Phone, MessageCircle, Star, User, Clock, CheckCircle2, CarFront } from 'lucide-react-native';
 import { Colors } from '../../constants/colors';
@@ -36,7 +36,7 @@ export default function TrackingScreen() {
         latitude: originLat + 0.002,
         longitude: originLng - 0.002,
     });
-    const mapRef = useRef<MapView>(null);
+    const mapRef = useRef<any>(null);
     const hasCompleted = useRef(false);
 
     // Cargar ruta real por calles entre origen y destino

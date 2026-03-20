@@ -227,7 +227,7 @@ function renderTrips(trips) {
     <td><span class="vehicle-badge vehicle-${t.vehicleType}">${t.vehicleType === 'moto' ? 'Moto' : 'Auto'}</span></td>
     <td class="price-tag">$${Number(t.price).toFixed(2)}</td>
     <td>${esc(t.driverName)}</td>
-    <td>${esc(t.user?.fullName || '-')}</td>
+    <td>${esc(t.user?.fullName || 'Anónimo')}</td>
     <td>${esc(t.user?.email || '-')}</td>
     <td><span class="status-badge status-${t.status || 'completed'}">${statusTextTrip(t.status)}</span></td>
     <td>${stars(t.rating)}</td>

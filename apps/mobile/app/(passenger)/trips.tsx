@@ -22,8 +22,16 @@ export default function TripsScreen() {
         loadTrips();
     }, []);
 
-    const userId = user?.id || 'guest';
-    const filteredTrips = getFilteredTrips(userId, activeTab)
+    const userId = user?.id;
+    const userTrips = userId
+        ? trips.filter((t) => t.userId === userId || t.userId.startsWith('anon_'))
+        : trips;
+    const filteredTrips = userTrips
+        .filter((t) => {
+            if (activeTab === 'Completados') return t.status === 'completed';
+            if (activeTab === 'Cancelados') return t.status === 'cancelled';
+            return true;
+        })
         .filter((t) => {
             if (!search.trim()) return true;
             const q = search.toLowerCase();

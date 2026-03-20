@@ -7,7 +7,7 @@ import {
   ScrollView,
   Platform,
 } from 'react-native';
-import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from '../../components/map';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { CheckCircle2, Star, User, Wallet, MapPin } from 'lucide-react-native';
 import { Colors } from '../../constants/colors';
@@ -54,6 +54,7 @@ export default function TripCompletedScreen() {
   const ORIGIN = { latitude: originLat, longitude: originLng };
   const DESTINATION = { latitude: destLat, longitude: destLng };
 
+  // Effect 1: Fetch route and drivers
   useEffect(() => {
     (async () => {
       const route = await getRoute(
@@ -82,8 +83,15 @@ export default function TripCompletedScreen() {
         setSelectedDriver({ id: 'default', fullName: 'John Doe' });
       }
     })();
+  }, []);
 
-    // Guardar viaje al store (sin rating aún)
+  // Effect 2: Load wallet when component mounts
+  useEffect(() => {
+    loadWallet();
+  }, [loadWallet]);
+
+  // Effect 3: Save trip when driver is selected (FIX: was missing from original)
+  useEffect(() => {
     if (!tripId && selectedDriver) {
       const id = addTrip({
         originName,
@@ -97,13 +105,18 @@ export default function TripCompletedScreen() {
         driverName: selectedDriver.fullName,
         rating: 0,
         status: 'completed',
-        userId: user?.id || 'guest',
+        userId: user?.id || `anon_${Date.now()}`,
       });
       setTripId(id);
-      // Descontar de billetera
-      loadWallet().then(() => {
+      
+      // Descontar de billetera (FIX: use getState to ensure fresh balance)
+      const currentBalance = useWalletStore.getState().balance;
+      if (currentBalance >= parseFloat(price)) {
         deductFunds(parseFloat(price), `Viaje: ${originName} → ${destName}`);
-      });
+      } else {
+        console.warn('Insufficient wallet balance:', currentBalance, 'needed:', price);
+      }
+      
       // Enviar al backend y capturar backendTripId
       api
         .post('/trips', {
@@ -116,18 +129,18 @@ export default function TripCompletedScreen() {
           price: parseFloat(price),
           vehicleType,
           driverName: selectedDriver.fullName,
-          userId: user?.id || 'guest',
+          userId: user?.id || undefined,
         })
         .then((res) => {
           if (res.data?.id) {
             setBackendTripId(res.data.id);
           }
         })
-        .catch(() => {
-          // Silently fail - offline-first
+        .catch((err) => {
+          console.warn('Trip sync failed:', err?.response?.data?.message || err.message);
         });
     }
-  }, []);
+  }, [tripId, selectedDriver, user]);
 
   return (
     <ScrollView

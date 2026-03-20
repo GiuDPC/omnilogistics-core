@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { View, Text, StyleSheet, Platform, Switch, TouchableOpacity } from 'react-native';
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { Marker, PROVIDER_GOOGLE } from '../../components/map';
 import * as Location from 'expo-location';
 import { MapPin, DollarSign, CarFront, User } from 'lucide-react-native';
 import { Colors } from '../../constants/colors';
@@ -17,7 +17,7 @@ const DEFAULT_REGION = {
 
 export default function DriverHomeScreen() {
     const { user } = useAuthStore();
-    const mapRef = useRef<MapView>(null);
+    const mapRef = useRef<any>(null);
     const [isOnline, setIsOnline] = useState(true);
     const [location, setLocation] = useState<{ coords: { latitude: number, longitude: number } } | null>(null);
 
